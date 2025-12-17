@@ -27,6 +27,7 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
     { path: '/audit', label: 'Audit Logs', icon: '📋' },
     { path: '/integration', label: 'Integration', icon: '🔗' },
     { path: '/reports', label: 'Reporting', icon: '📊' },
+    { path: '/terms', label: 'Terms & Conditions', icon: '📜' },
     { path: '/admin', label: 'Admin', icon: '⚙️' },
   ];
 

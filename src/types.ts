@@ -44,6 +44,10 @@ export type SourceSystem = 'mobileApp' | 'backOffice' | 'middleware' | 'loanEngi
 
 export type UserRole = 'Viewer' | 'KYC Reviewer' | 'Admin';
 
+export type TermsType = 'PII_TERMS' | 'LOAN_APPLICATION_TERMS';
+
+export type TermsStatus = 'Draft' | 'Active' | 'Inactive';
+
 export interface LoanApplication {
   id: string;
   userId: string;
@@ -116,6 +120,18 @@ export interface IntegrationStatus {
   lastError?: string;
 }
 
+export interface TermsAndConditions {
+  id: string;
+  type: TermsType;
+  version: string;
+  content: string;
+  status: TermsStatus;
+  createdAt: string;
+  createdBy: string;
+  activatedAt?: string;
+  activatedBy?: string;
+}
+
 export interface DashboardStats {
   totalApplications: number;
   applicationsInReview: number;
@@ -161,5 +177,10 @@ export interface AuditFilters {
   dateTo?: string;
   actorType?: ActorType;
   sourceSystem?: SourceSystem;
+}
+
+export interface TermsFilters {
+  type?: TermsType;
+  status?: TermsStatus;
 }
 

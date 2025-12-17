@@ -16,6 +16,8 @@ import KycReview from './pages/KycReview';
 import AuditLogs from './pages/AuditLogs';
 import IntegrationMonitoring from './pages/IntegrationMonitoring';
 import Reporting from './pages/Reporting';
+import TermsList from './pages/TermsList';
+import TermsDetail from './pages/TermsDetail';
 import Admin from './pages/Admin';
 import DemoControls from './pages/DemoControls';
 
@@ -46,6 +48,8 @@ const App: React.FC = () => {
                     <Route path="/audit" element={<AuditLogs />} />
                     <Route path="/integration" element={<IntegrationMonitoring />} />
                     <Route path="/reports" element={<Reporting />} />
+                    <Route path="/terms" element={<TermsList />} />
+                    <Route path="/terms/:id" element={<TermsDetail />} />
                     <Route path="/admin" element={<Admin />} />
                     <Route path="/demo" element={<DemoControls />} />
                     <Route path="*" element={<Navigate to="/" replace />} />

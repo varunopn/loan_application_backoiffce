@@ -15,6 +15,10 @@ import {
   LoanApplicationStatus,
   KycStatus,
   DocumentStatus,
+  TermsAndConditions,
+  TermsFilters,
+  TermsType,
+  TermsStatus,
 } from '../types';
 
 // ===== Storage Keys =====
@@ -24,6 +28,7 @@ const STORAGE_KEYS = {
   DOCUMENTS: 'documents',
   AUDIT_EVENTS: 'audit_events',
   INTEGRATION_STATUS: 'integration_status',
+  TERMS_AND_CONDITIONS: 'terms_and_conditions',
   CURRENT_USER: 'current_user',
 };
 
@@ -648,6 +653,58 @@ export const demo_seedData = async (): Promise<void> => {
   };
   saveToStorage(STORAGE_KEYS.INTEGRATION_STATUS, [integrationStatus]);
 
+  // Create sample Terms & Conditions
+  const user = getCurrentUser();
+  const termsAndConditions: TermsAndConditions[] = [
+    // PII Terms - Active version
+    {
+      id: 'terms-pii-2',
+      type: 'PII_TERMS',
+      version: '2.0',
+      content: 'PII & DATA PRIVACY TERMS v2.0\n\nEffective Date: January 1, 2024\n\n1. COLLECTION OF PERSONAL INFORMATION\nWe collect personal information including but not limited to: name, contact details, identification documents, financial information, and location data.\n\n2. USE OF PERSONAL INFORMATION\nYour personal information is used to:\n- Process loan applications\n- Verify identity (KYC)\n- Assess creditworthiness\n- Comply with legal obligations\n- Prevent fraud\n\n3. DATA SHARING\nWe may share your data with:\n- Credit bureaus\n- Partner financial institutions\n- Regulatory authorities (as required by law)\n\n4. DATA SECURITY\nWe implement industry-standard security measures to protect your data.\n\n5. YOUR RIGHTS\nYou have the right to:\n- Access your data\n- Request corrections\n- Request deletion (subject to legal retention requirements)\n- Withdraw consent\n\n6. CONTACT\nFor privacy concerns, contact: privacy@loanplatform.com',
+      status: 'Active',
+      createdAt: new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString(),
+      createdBy: user?.id || 'system',
+      activatedAt: new Date(Date.now() - 25 * 24 * 60 * 60 * 1000).toISOString(),
+      activatedBy: user?.id || 'system',
+    },
+    // PII Terms - Inactive (previous version)
+    {
+      id: 'terms-pii-1',
+      type: 'PII_TERMS',
+      version: '1.0',
+      content: 'PII & DATA PRIVACY TERMS v1.0\n\n[Previous version - now superseded]\n\nThis is the initial version of our privacy policy. It has been replaced by version 2.0 with enhanced protections and clearer language.',
+      status: 'Inactive',
+      createdAt: new Date(Date.now() - 90 * 24 * 60 * 60 * 1000).toISOString(),
+      createdBy: user?.id || 'system',
+      activatedAt: new Date(Date.now() - 85 * 24 * 60 * 60 * 1000).toISOString(),
+      activatedBy: user?.id || 'system',
+    },
+    // Loan Terms - Active version
+    {
+      id: 'terms-loan-1',
+      type: 'LOAN_APPLICATION_TERMS',
+      version: '1.5',
+      content: 'LOAN APPLICATION TERMS & CONDITIONS v1.5\n\nEffective Date: December 1, 2024\n\n1. LOAN APPLICATION PROCESS\nBy submitting a loan application, you authorize us to:\n- Verify your identity and employment\n- Check your credit history\n- Contact provided references\n- Assess your financial capacity\n\n2. ELIGIBILITY CRITERIA\nApplicants must:\n- Be at least 21 years old\n- Have stable employment or income\n- Provide valid identification\n- Meet minimum income requirements\n\n3. INTEREST RATES & FEES\n- Interest rates vary based on creditworthiness\n- Processing fees apply\n- Early repayment is allowed without penalty\n\n4. LOAN APPROVAL\n- Applications are reviewed within 3-5 business days\n- Approval is not guaranteed\n- We reserve the right to request additional documentation\n\n5. REPAYMENT TERMS\n- Monthly installments as agreed\n- Late payment fees apply\n- Default may result in legal action\n\n6. DISCLAIMER\n- Loan approval subject to final verification\n- Terms may be modified based on risk assessment\n\n7. CONTACT\nFor loan inquiries: loans@loanplatform.com',
+      status: 'Active',
+      createdAt: new Date(Date.now() - 15 * 24 * 60 * 60 * 1000).toISOString(),
+      createdBy: user?.id || 'system',
+      activatedAt: new Date(Date.now() - 10 * 24 * 60 * 60 * 1000).toISOString(),
+      activatedBy: user?.id || 'system',
+    },
+    // Loan Terms - Draft (upcoming version)
+    {
+      id: 'terms-loan-2',
+      type: 'LOAN_APPLICATION_TERMS',
+      version: '2.0',
+      content: 'LOAN APPLICATION TERMS & CONDITIONS v2.0 [DRAFT]\n\n[This is a draft version being prepared for future activation]\n\nProposed changes:\n- Updated interest rate structure\n- New eligibility criteria for gig economy workers\n- Enhanced transparency in fee disclosure\n- Streamlined approval process\n\nNote: This version is under legal review and not yet active.',
+      status: 'Draft',
+      createdAt: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000).toISOString(),
+      createdBy: user?.id || 'system',
+    },
+  ];
+  saveToStorage(STORAGE_KEYS.TERMS_AND_CONDITIONS, termsAndConditions);
+
   createAuditEvent('System', 'seed', 'SYNC_EVENT', {
     actorType: 'system',
     sourceSystem: 'backOffice',
@@ -656,10 +713,172 @@ export const demo_seedData = async (): Promise<void> => {
       userCount: users.length,
       applicationCount: applications.length,
       documentCount: documents.length,
+      termsCount: termsAndConditions.length,
     },
   });
 };
 
+// ===== Terms & Conditions Management =====
+export const listTermsAndConditions = async (filters?: TermsFilters): Promise<TermsAndConditions[]> => {
+  await delay();
+  
+  let terms = getFromStorage<TermsAndConditions>(STORAGE_KEYS.TERMS_AND_CONDITIONS);
+
+  if (filters) {
+    if (filters.type) {
+      terms = terms.filter(t => t.type === filters.type);
+    }
+    if (filters.status) {
+      terms = terms.filter(t => t.status === filters.status);
+    }
+  }
+
+  // Sort: Active first, then by type, then by version descending
+  return terms.sort((a, b) => {
+    if (a.status === 'Active' && b.status !== 'Active') return -1;
+    if (a.status !== 'Active' && b.status === 'Active') return 1;
+    if (a.type !== b.type) return a.type.localeCompare(b.type);
+    return b.version.localeCompare(a.version);
+  });
+};
+
+export const getTermsById = async (id: string): Promise<TermsAndConditions | null> => {
+  await delay();
+  
+  const terms = getFromStorage<TermsAndConditions>(STORAGE_KEYS.TERMS_AND_CONDITIONS);
+  return terms.find(t => t.id === id) || null;
+};
+
+export const createTermsVersion = async (
+  type: TermsType,
+  version: string,
+  content: string
+): Promise<TermsAndConditions> => {
+  await delay();
+  
+  const user = getCurrentUser();
+  if (!user) {
+    throw new Error('User not authenticated');
+  }
+
+  const newTerms: TermsAndConditions = {
+    id: generateId(),
+    type,
+    version,
+    content,
+    status: 'Draft',
+    createdAt: new Date().toISOString(),
+    createdBy: user.id,
+  };
+
+  const terms = getFromStorage<TermsAndConditions>(STORAGE_KEYS.TERMS_AND_CONDITIONS);
+  terms.push(newTerms);
+  saveToStorage(STORAGE_KEYS.TERMS_AND_CONDITIONS, terms);
+
+  createAuditEvent('TermsAndConditions', newTerms.id, 'STATUS_CHANGE', {
+    newValue: 'Draft',
+    fieldName: 'status',
+    metadata: { type, version, action: 'created' },
+  });
+
+  return newTerms;
+};
+
+export const updateTermsContent = async (id: string, content: string): Promise<void> => {
+  await delay();
+  
+  const terms = getFromStorage<TermsAndConditions>(STORAGE_KEYS.TERMS_AND_CONDITIONS);
+  const termIndex = terms.findIndex(t => t.id === id);
+  
+  if (termIndex === -1) {
+    throw new Error('Terms not found');
+  }
+
+  if (terms[termIndex].status !== 'Draft') {
+    throw new Error('Only Draft versions can be edited');
+  }
+
+  const oldContent = terms[termIndex].content;
+  terms[termIndex].content = content;
+  saveToStorage(STORAGE_KEYS.TERMS_AND_CONDITIONS, terms);
+
+  createAuditEvent('TermsAndConditions', id, 'FIELD_CHANGE', {
+    fieldName: 'content',
+    previousValue: oldContent.substring(0, 100) + '...',
+    newValue: content.substring(0, 100) + '...',
+    metadata: { 
+      type: terms[termIndex].type,
+      version: terms[termIndex].version,
+      contentLength: content.length,
+    },
+  });
+};
+
+export const activateTermsVersion = async (id: string): Promise<void> => {
+  await delay(500);
+  
+  const user = getCurrentUser();
+  if (!user) {
+    throw new Error('User not authenticated');
+  }
+
+  const terms = getFromStorage<TermsAndConditions>(STORAGE_KEYS.TERMS_AND_CONDITIONS);
+  const termIndex = terms.findIndex(t => t.id === id);
+  
+  if (termIndex === -1) {
+    throw new Error('Terms not found');
+  }
+
+  const selectedTerms = terms[termIndex];
+  const now = new Date().toISOString();
+
+  // Find and deactivate current Active version of same type
+  const currentActive = terms.find(t => 
+    t.type === selectedTerms.type && t.status === 'Active'
+  );
+
+  if (currentActive) {
+    const activeIndex = terms.findIndex(t => t.id === currentActive.id);
+    terms[activeIndex].status = 'Inactive';
+    
+    createAuditEvent('TermsAndConditions', currentActive.id, 'STATUS_CHANGE', {
+      previousValue: 'Active',
+      newValue: 'Inactive',
+      metadata: { 
+        type: currentActive.type,
+        version: currentActive.version,
+        reason: `Replaced by version ${selectedTerms.version}`,
+      },
+    });
+  }
+
+  // Activate selected version
+  terms[termIndex].status = 'Active';
+  terms[termIndex].activatedAt = now;
+  terms[termIndex].activatedBy = user.id;
+  
+  saveToStorage(STORAGE_KEYS.TERMS_AND_CONDITIONS, terms);
+
+  createAuditEvent('TermsAndConditions', id, 'STATUS_CHANGE', {
+    previousValue: selectedTerms.status,
+    newValue: 'Active',
+    metadata: { 
+      type: selectedTerms.type,
+      version: selectedTerms.version,
+      activatedBy: user.username,
+      replacedVersion: currentActive?.version,
+    },
+  });
+};
+
+export const getActiveTermsByType = async (type: TermsType): Promise<TermsAndConditions | null> => {
+  await delay();
+  
+  const terms = getFromStorage<TermsAndConditions>(STORAGE_KEYS.TERMS_AND_CONDITIONS);
+  return terms.find(t => t.type === type && t.status === 'Active') || null;
+};
+
+// ===== Demo Controls =====
 export const demo_resetAllData = async (): Promise<void> => {
   await delay(300);
   

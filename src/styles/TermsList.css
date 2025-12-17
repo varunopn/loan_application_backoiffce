@@ -1,0 +1,87 @@
+/* Terms & Conditions List Styles */
+
+.terms-list {
+  max-width: 1400px;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: var(--spacing-xl);
+}
+
+.row-active {
+  background-color: #d1fae5 !important;
+  border-left: 4px solid var(--success-color);
+}
+
+.row-active:hover {
+  background-color: #a7f3d0 !important;
+}
+
+.active-indicator {
+  color: var(--success-color);
+  font-weight: 600;
+  margin-left: var(--spacing-xs);
+}
+
+/* Create Modal Styles */
+.modal-content .form-group {
+  margin-bottom: var(--spacing-lg);
+}
+
+.modal-content .form-group label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: var(--spacing-sm);
+  color: var(--text-primary);
+}
+
+.modal-content .form-group input,
+.modal-content .form-group select,
+.modal-content .form-group textarea {
+  width: 100%;
+  padding: var(--spacing-md);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  font-family: var(--font-family);
+  font-size: 0.875rem;
+}
+
+.modal-content .form-group textarea {
+  resize: vertical;
+  font-family: var(--font-mono);
+  line-height: 1.5;
+}
+
+.modal-content .form-group input:focus,
+.modal-content .form-group select:focus,
+.modal-content .form-group textarea:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.modal-content .form-group input:disabled,
+.modal-content .form-group select:disabled,
+.modal-content .form-group textarea:disabled {
+  background-color: var(--bg-color);
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--spacing-md);
+  margin-top: var(--spacing-xl);
+  padding-top: var(--spacing-lg);
+  border-top: 1px solid var(--border-color);
+}
+
+.badge-large {
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+}
+
