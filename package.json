@@ -2,7 +2,7 @@
   "name": "loan-backoffice-poc",
   "version": "0.1.0",
   "private": true,
-  "homepage": "https://varunopn.github.io/loan_application_backoiffce",
+  "homepage": "https://varunopn.github.io/loan_application_backoffice",
   "dependencies": {
     "@types/node": "^20.10.0",
     "@types/react": "^18.2.42",
