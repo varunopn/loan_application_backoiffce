@@ -1,0 +1,22 @@
+/* User Detail Styles */
+
+.user-detail {
+  max-width: 1200px;
+}
+
+.notes-textarea {
+  width: 100%;
+  padding: var(--spacing-md);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  font-family: var(--font-family);
+  font-size: 0.875rem;
+  resize: vertical;
+  margin-bottom: var(--spacing-md);
+}
+
+.notes-textarea:focus {
+  outline: none;
+  border-color: var(--primary-color);
+}
+

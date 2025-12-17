@@ -1,0 +1,125 @@
+/* KYC Review Styles */
+
+.kyc-review {
+  max-width: 1200px;
+}
+
+/* Documents List */
+.documents-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.document-item {
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-md);
+  transition: background-color 0.2s;
+}
+
+.document-item:hover {
+  background-color: var(--bg-color);
+}
+
+.document-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--spacing-sm);
+}
+
+.document-type {
+  font-weight: 600;
+  color: var(--text-primary);
+  font-size: 0.875rem;
+}
+
+.document-info {
+  margin-bottom: var(--spacing-md);
+}
+
+.document-filename {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  color: var(--text-primary);
+  margin-bottom: var(--spacing-xs);
+}
+
+.document-meta {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  margin-bottom: var(--spacing-xs);
+}
+
+.reviewer-note {
+  background-color: #fef3c7;
+  padding: var(--spacing-sm);
+  border-radius: var(--radius-sm);
+  font-size: 0.813rem;
+  margin-top: var(--spacing-sm);
+}
+
+.document-actions {
+  display: flex;
+  gap: var(--spacing-sm);
+  flex-wrap: wrap;
+}
+
+/* KYC Decision */
+.kyc-decision-section {
+  background: var(--surface-color);
+  padding: var(--spacing-lg);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  margin-top: var(--spacing-lg);
+}
+
+.kyc-decision-section h2 {
+  margin-bottom: var(--spacing-lg);
+}
+
+.decision-buttons {
+  display: flex;
+  gap: var(--spacing-md);
+  flex-wrap: wrap;
+  margin-bottom: var(--spacing-md);
+}
+
+/* Document Preview Modal */
+.modal-content.audit-modal {
+  max-width: 800px;
+}
+
+.preview-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-xl);
+  background-color: var(--bg-color);
+  border: 2px dashed var(--border-color);
+  border-radius: var(--radius-md);
+  min-height: 300px;
+}
+
+.preview-icon {
+  font-size: 4rem;
+  margin-bottom: var(--spacing-md);
+}
+
+.preview-info {
+  text-align: center;
+}
+
+.preview-info p {
+  margin-bottom: var(--spacing-sm);
+  font-size: 0.875rem;
+}
+
+.preview-note {
+  font-style: italic;
+  color: var(--text-muted);
+  margin-top: var(--spacing-lg);
+}
+

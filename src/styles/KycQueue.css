@@ -1,0 +1,19 @@
+/* KYC Queue Styles */
+
+.kyc-queue {
+  max-width: 1400px;
+}
+
+.row-urgent {
+  background-color: #fef3c7 !important;
+}
+
+.row-urgent:hover {
+  background-color: #fde68a !important;
+}
+
+.urgent-text {
+  color: var(--danger-color);
+  font-weight: 600;
+}
+

@@ -1,0 +1,66 @@
+/* Admin Styles */
+
+.admin {
+  max-width: 1400px;
+}
+
+.permissions-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--spacing-lg);
+}
+
+.permission-card {
+  background: var(--bg-color);
+  padding: var(--spacing-lg);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+}
+
+.permission-card h3 {
+  margin-bottom: var(--spacing-md);
+  text-align: center;
+}
+
+.permission-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.permission-list li {
+  padding: var(--spacing-sm) 0;
+  font-size: 0.875rem;
+  color: var(--text-primary);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.permission-list li:last-child {
+  border-bottom: none;
+}
+
+.role-badge {
+  display: inline-block;
+  padding: 0.375rem 0.75rem;
+  border-radius: var(--radius-md);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.role-badge.role-viewer {
+  background-color: #e2e8f0;
+  color: #475569;
+}
+
+.role-badge.role-kyc-reviewer {
+  background-color: #dbeafe;
+  color: #1e40af;
+}
+
+.role-badge.role-admin {
+  background-color: #fecaca;
+  color: #991b1b;
+}
+

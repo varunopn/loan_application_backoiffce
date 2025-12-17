@@ -1,0 +1,55 @@
+/* Reporting Styles */
+
+.reporting {
+  max-width: 1400px;
+}
+
+.export-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: var(--spacing-lg);
+  margin-bottom: var(--spacing-xl);
+}
+
+.export-card {
+  background: var(--surface-color);
+  padding: var(--spacing-lg);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.export-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.export-icon {
+  font-size: 3rem;
+  margin-bottom: var(--spacing-md);
+}
+
+.export-card h3 {
+  margin-bottom: var(--spacing-md);
+}
+
+.export-card p {
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  margin-bottom: var(--spacing-lg);
+  flex: 1;
+}
+
+.export-card button {
+  width: 100%;
+  margin-bottom: var(--spacing-sm);
+}
+
+.export-card button:last-child {
+  margin-bottom: 0;
+}
+

@@ -1,0 +1,17 @@
+/* Users List Styles */
+
+.users-list {
+  max-width: 1400px;
+}
+
+.risk-tag {
+  display: inline-block;
+  padding: 0.25rem 0.5rem;
+  background-color: #fee2e2;
+  color: #991b1b;
+  border-radius: var(--radius-sm);
+  font-size: 0.7rem;
+  font-weight: 600;
+  margin-right: var(--spacing-xs);
+}
+
