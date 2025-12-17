@@ -1,0 +1,13 @@
+{
+  "files": {
+    "main.css": "/loan_application_backoiffce/static/css/main.b64bf016.css",
+    "main.js": "/loan_application_backoiffce/static/js/main.abf7dd9d.js",
+    "index.html": "/loan_application_backoiffce/index.html",
+    "main.b64bf016.css.map": "/loan_application_backoiffce/static/css/main.b64bf016.css.map",
+    "main.abf7dd9d.js.map": "/loan_application_backoiffce/static/js/main.abf7dd9d.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.b64bf016.css",
+    "static/js/main.abf7dd9d.js"
+  ]
+}
